@@ -59,8 +59,8 @@ Kurz:
 
 Du bist noch nicht fertig: die Integration muss die Box erst **koppeln** (Teil B).
 
-> **Wichtig für Teil C:** Der Fork passt zu Version **0.5.3** der Integration. Die Zahl steht in HACS bei „MuPiBox“ und in
-> der Datei `manifest.json` (`"version": "0.5.3"`). Ist deine Version neuer, lies bitte zuerst [Teil F](#nach-einem-update-der-integration).
+> **Wichtig für Teil C:** Der Fork passt zu Version **0.5.4** der Integration. Die Zahl steht in HACS bei „MuPiBox“ und in
+> der Datei `manifest.json` (`"version": "0.5.4"`). Ist deine Version neuer, lies bitte zuerst [Teil F](#nach-einem-update-der-integration).
 
 ---
 
@@ -113,7 +113,7 @@ Die Integration von HACS liegt im Konfigurationsordner von Home Assistant, der *
 
 ```
 /config/custom_components/mupibox/
-    manifest.json          ← steht schon da (Version 0.5.3)
+    manifest.json          ← steht schon da (Version 0.5.4)
     coordinator.py         ← diese Datei ERSETZEN
     v1_api.py              ← diese Datei ERSETZEN
     search_events.py       ← diese Datei NEU anlegen
@@ -294,14 +294,16 @@ Ereignisse aller Boxen laufen in dieselbe Automation und tragen den Namen der Bo
 
 ### Nach einem Update der Integration
 
-HACS kann die Integration aktualisieren; dabei werden **`coordinator.py` und `v1_api.py` wieder durch die Originale ersetzt**, und
-die Wunsch-Meldungen hören auf. Dann:
+HACS kann die Integration aktualisieren; dabei **löscht HACS den ganzen Ordner `/config/custom_components/mupibox/`** und legt
+ihn neu an. `coordinator.py` und `v1_api.py` sind dann wieder die Originale, **`search_events.py` ist weg**, und die
+Wunsch-Meldungen hören auf (die Integration selbst läuft weiter). Dann:
 
 1. In `/config/custom_components/mupibox/manifest.json` die Version ansehen.
-2. Ist sie noch **0.5.3**: Teil C noch einmal ausführen. (`search_events.py` bleibt liegen.)
-3. Ist sie **neuer**: schau in den [Release-Notes](../RELEASE_NOTES.md) nach, ob es schon eine passende Version der Erweiterung gibt. Die zwei Dateien einer
+2. Ist sie noch **0.5.4**: Teil C noch einmal ausführen – **alle drei Dateien**. (Nie nur `coordinator.py` und `v1_api.py`:
+   ohne `search_events.py` startet die Integration nicht.)
+3. Ist sie **neuer**: schau in den [Release-Notes](../RELEASE_NOTES.md) nach, ob es schon eine passende Version der Erweiterung gibt. Die Dateien einer
    neueren Version einfach zu überschreiben **kann die Integration beschädigen** – im Zweifel die Dateien aus der Sicherung
-   (`/config/mupibox-sicherung/`) zurückspielen oder in HACS die Version 0.5.3 wählen (*MuPiBox › ⋮ › Neu herunterladen › Version wählen*).
+   (`/config/mupibox-sicherung/`) zurückspielen oder in HACS die Version 0.5.4 wählen (*MuPiBox › ⋮ › Neu herunterladen › Version wählen*).
    Ohne die Erweiterung läuft alles andere der Integration weiter.
 
 ### Erweiterung wieder entfernen

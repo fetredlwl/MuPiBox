@@ -89,7 +89,7 @@ Bedienung › Suche am Display*; aus = wie bisher)
 - [docs/INSTALLATION.md](docs/INSTALLATION.md): Erstinstallation des Forks auf einer laufenden Standard-MuPiBox per SSH, Prüfen,
   Einrichten, weitere Boxen, Updates, Fehlersuche.
 - [docs/HOME_ASSISTANT.md](docs/HOME_ASSISTANT.md): Home Assistant mit dem Fork – Integration von splitti, Koppeln, die
-  Wünsche-Erweiterung (`homeassistant/wishes-extension/`, drei Dateien für Version 0.5.3 der Integration), Beispiele für Helfer,
+  Wünsche-Erweiterung (`homeassistant/wishes-extension/`, drei Dateien für Version 0.5.4 der Integration; `v1_api.py` übernimmt splittis neue Favoriten-Funktionen aus 0.5.4), Beispiele für Helfer,
   Automationen und Dashboard.
 
 ---
