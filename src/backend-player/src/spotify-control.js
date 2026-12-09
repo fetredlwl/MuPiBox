@@ -2980,14 +2980,16 @@ function playURL(playedURL, resumeAt = null) {
 }
 
 /*seek 30 secends back or forward*/
-function seek(progress) {
+// absolute: a place chosen on the progress bar (seekpos) - also 0 and 1, which without it meant "30 s back / forward"
+// (the start of the bar jumped 30 s on instead of to the beginning)
+function seek(progress, absolute = false) {
   forgetSpotifyState()
   let currentProgress = 0
   let targetProgress = 0
   log.debug(`${now()}: [Spotify Control] Setting progress to ${progress}`)
   if (currentMeta.currentPlayer === 'spotify') {
     if (spotifyBlockedUntil()) return
-    if (progress > 1) {
+    if (absolute || progress > 1) {
       spotifyApi.seek(progress, ownSpotifyDeviceOptions()).then(
         () => {
           counter.countseek++
@@ -3038,7 +3040,7 @@ function seek(progress) {
         )
     }
   } else if (currentMeta.currentPlayer === 'mplayer') {
-    if (progress > 1) {
+    if (absolute || progress > 1) {
       if (isCuePlayback()) {
         const index = Math.max(0, currentMeta.currentTracknr - 1)
         const track = currentCue.tracks[index]
@@ -3515,7 +3517,33 @@ app.get('/local', (_req, res) => {
   res.json({ ...currentMeta, generation: playbackRequest })
 })
 
-app.get('/spotify/token', (_req, res) => {
+// ?fresh=1: the display's player was refused by Spotify ("Authentication failed") although the token had not run out -
+// every new player got the same refused token until the 50-minute refresh, and Spotify stayed silent that long. A new
+// token then, at most once in FRESH_TOKEN_EVERY_MS (each refresh is a request to Spotify; a player refused again and
+// again must not run into its limits), else the one there is.
+const FRESH_TOKEN_EVERY_MS = 5 * 60 * 1000
+let freshTokenAt = 0
+let freshTokenPromise = null
+// (out of the route: in it a "refreshToken" of its own stands for refreshTokenApi)
+function sendFreshToken(res) {
+  if (!freshTokenPromise) {
+    freshTokenAt = Date.now()
+    console.warn(`${now()}: [Spotify Control] The display's player was refused by Spotify - fetching a new token`)
+    // (refreshToken, not refreshTokenApi: the player's own Spotify requests take the new token too)
+    freshTokenPromise = refreshToken().finally(() => {
+      freshTokenPromise = null
+    })
+  }
+  freshTokenPromise
+    .then(() => res.send(apiAccessToken.accessToken))
+    .catch((err) => res.status(500).send(`Error refreshing token: ${err}`))
+}
+app.get('/spotify/token', (req, res) => {
+  if (req.query.fresh === '1' && (freshTokenPromise || Date.now() - freshTokenAt >= FRESH_TOKEN_EVERY_MS)) {
+    sendFreshToken(res)
+    return
+  }
+
   const accessTokenData = apiAccessToken
   const refreshToken = refreshTokenApi
 
@@ -3852,7 +3880,12 @@ app.use((req, res) => {
     const pos = command.name.split(':')[1]
     if (currentMeta.currentType === 'rss' && Date.now() - episodeResumedAt < 5000) {
       log.debug(`${now()}: [Spotify Control] seekpos ${pos} skipped: the episode already went on where it was left`)
-    } else seek(pos)
+    } else {
+      // (a whole number: the display sends the place on the bar as a share of the track's length, 123456.78 ms -
+      // Spotify refused that, a seek on the bar went nowhere while the 30 s buttons worked)
+      const target = Math.round(Number(pos))
+      if (Number.isFinite(target)) seek(Math.max(0, target), true)
+    }
   } else if (command.name === 'albumstop') cmdCall('bash /usr/local/bin/mupibox/albumstop.sh')
   else if (command.name === 'enablewifi')
     cmdCall(

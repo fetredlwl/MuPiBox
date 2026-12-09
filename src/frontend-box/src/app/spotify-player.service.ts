@@ -75,6 +75,13 @@ export class SpotifyPlayerService {
   private readonly DEVICE_CHECK_FRESH_MS = 60000 // a start within a minute of a check needs no second one
   private readonly DEVICE_CHECK_EVERY_MS = 180000 // also every 3 minutes: starts from the web app or Telegram find it connected
 
+  // Spotify refused the player's login ("Authentication failed") although its token had not run out: the next player
+  // asks the box for a new token instead of the same refused one, and is set up by itself - at most once in
+  // AUTH_RETRY_EVERY_MS (the box's player also gives a new token only that often), else at the next start
+  private tokenRefused = false
+  private authRetryAt = 0
+  private readonly AUTH_RETRY_EVERY_MS = 5 * 60 * 1000
+
   constructor(
     private http: HttpClient,
     @Inject(DOCUMENT) private document: Document,
@@ -303,6 +310,24 @@ export class SpotifyPlayerService {
     this.previousPlayerState = null
   }
 
+  /**
+   * After Spotify refused the player's login: a new player with a new token in a few seconds - without it the display
+   * stayed without a Spotify device until the next start, and a start from the parents' app or Telegram went nowhere.
+   * At most once in AUTH_RETRY_EVERY_MS: a login Spotify keeps refusing is not asked again and again.
+   */
+  private retryAfterRefusedLogin(): void {
+    if (Date.now() - this.authRetryAt < this.AUTH_RETRY_EVERY_MS) return
+    this.authRetryAt = Date.now()
+    // (not in activeTimeouts: ensurePlayerReady clears those)
+    window.setTimeout(() => {
+      if (this.isPlayerReady()) return
+      this.logService.warn('[Spotify SDK] Setting the player up again after the refused login')
+      this.ensurePlayerReady().catch((error) => {
+        this.logService.error('[Spotify SDK] Error setting the player up again:', error)
+      })
+    }, 3000)
+  }
+
   // ============================================================================
   // SDK Loading and Recovery
   // ============================================================================
@@ -365,6 +390,15 @@ export class SpotifyPlayerService {
           return true
         }
         await this.reconnectPlayer()
+      }
+
+      // "ready" without a ready player (no player, no device or not connected): no step below would run, every start
+      // failed at once - set up again from "loaded"
+      if (this.sdkState === 'ready' && !this.isPlayerReady()) {
+        this.logService.warn('[Spotify SDK] State ready without a ready player - setting it up again')
+        this.deviceId = null
+        this.sdkState = 'loaded'
+        this.isConnected$.next(false)
       }
 
       // Can't do anything without network
@@ -591,7 +625,8 @@ export class SpotifyPlayerService {
     this.player = new (window.Spotify.Player as any)({
       name: this.deviceName || 'MuPiBox Web Player',
       getOAuthToken: (cb: (token: string) => void) => {
-        const tokenUrl = `${environment.backend.playerUrl}/spotify/token`
+        const tokenUrl = `${environment.backend.playerUrl}/spotify/token${this.tokenRefused ? '?fresh=1' : ''}`
+        this.tokenRefused = false
         this.http.get(tokenUrl, { responseType: 'text' }).subscribe({
           next: (token) => {
             if (!token || typeof token !== 'string' || token.trim() === '') {
@@ -610,8 +645,23 @@ export class SpotifyPlayerService {
       volume: 1,
     })
 
+    // (an event of a player that was put away - cleanupBrokenPlayer after Spotify refused its login - is not this
+    // one's: its SDK kept connecting and sent "ready" after the clean-up, the state said "ready" with no player, every
+    // start failed at once and no recovery ran until the display reloaded)
+    const instance = this.player
+    const stale = (): boolean => instance === null || this.player !== instance
+
     // Ready event - player connected successfully
     this.player?.addListener('ready', ({ device_id }) => {
+      if (stale()) {
+        this.logService.warn('[Spotify SDK] Ignoring ready of a player that was put away:', device_id)
+        try {
+          instance?.disconnect()
+        } catch {
+          // gone anyway
+        }
+        return
+      }
       this.logService.log('[Spotify SDK] Ready with Device ID:', device_id)
       this.deviceId = device_id
       this.sdkState = 'ready'
@@ -627,6 +677,7 @@ export class SpotifyPlayerService {
 
     // Not ready event - device disconnected
     this.player?.addListener('not_ready', ({ device_id }) => {
+      if (stale()) return
       this.logService.log('[Spotify SDK] Device not ready:', device_id)
       this.deviceId = null
       this.sdkState = 'loaded'
@@ -634,19 +685,23 @@ export class SpotifyPlayerService {
     })
 
     // Error events
+    // (an error of a player put away before does not put away the one that took its place)
     this.player?.addListener('initialization_error', ({ message }) => {
       this.logService.error('[Spotify SDK] Initialization error:', message)
-      this.cleanupBrokenPlayer()
+      if (!stale()) this.cleanupBrokenPlayer()
     })
 
     this.player?.addListener('authentication_error', ({ message }) => {
       this.logService.error('[Spotify SDK] Authentication error:', message)
+      if (stale()) return
+      this.tokenRefused = true
       this.cleanupBrokenPlayer()
+      this.retryAfterRefusedLogin()
     })
 
     this.player?.addListener('account_error', ({ message }) => {
       this.logService.error('[Spotify SDK] Account error:', message)
-      this.cleanupBrokenPlayer()
+      if (!stale()) this.cleanupBrokenPlayer()
     })
 
     this.player?.addListener('playback_error', ({ message }) => {
@@ -655,6 +710,7 @@ export class SpotifyPlayerService {
 
     // State change event
     this.player?.addListener('player_state_changed', (state: SpotifyWebPlaybackState) => {
+      if (stale()) return
       this.playerState$.next(state)
       this.currentTrack$.next(state.track_window.current_track)
 
