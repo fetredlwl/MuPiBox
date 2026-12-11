@@ -14,6 +14,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .api import MuPiBoxApiClient, MuPiBoxApiError
+from .maintenance_contract import normalize_diagnostics
 from .const import (
     AUTH_UPDATE_INTERVAL_SECONDS,
     DOMAIN,
@@ -50,6 +51,12 @@ class MuPiBoxData:
     library: list[dict[str, Any]] = field(default_factory=list)
     update: dict[str, Any] = field(default_factory=dict)
     sleep_timer: dict[str, Any] = field(default_factory=dict)
+    parental_app_time: dict[str, Any] = field(default_factory=dict)
+    app_time_settings: dict[str, int] = field(default_factory=dict)
+    user_profiles: dict[str, Any] = field(default_factory=dict)
+    active_profile_id: str | None = None
+    maintenance: dict[str, Any] = field(default_factory=dict)
+    diagnostics: dict[str, Any] = field(default_factory=dict)
 
 
 class MuPiBoxCoordinator(DataUpdateCoordinator[MuPiBoxData]):
@@ -77,6 +84,7 @@ class MuPiBoxCoordinator(DataUpdateCoordinator[MuPiBoxData]):
         self._last_providers = 0.0
         self._last_metrics = 0.0
         self._last_update_check = 0.0
+        self._last_profiles = 0.0
         # the search pool's events (fork "wishes"): the id seen last, None until known. Kept in Home Assistant's
         # storage (.storage/mupibox_search_events_<entry>): after a restart of Home Assistant it goes on from there and
         # announces what happened meanwhile - only without a kept id (the very first start) it begins at "now".
@@ -154,18 +162,21 @@ class MuPiBoxCoordinator(DataUpdateCoordinator[MuPiBoxData]):
                 except MuPiBoxApiError as err:
                     _LOGGER.debug("Could not refresh optional system metrics: %s", err)
 
-            providers = self._cached.providers
-            if not providers or now - self._last_providers >= PROVIDER_UPDATE_INTERVAL_SECONDS:
-                try:
-                    providers = await self.api.async_get_provider_status()
-                    self._last_providers = now
-                except MuPiBoxApiError as err:
-                    _LOGGER.debug("Could not refresh optional provider status: %s", err)
-
             info = self._cached.info
             if not info or now - self._last_info >= INFO_UPDATE_INTERVAL_SECONDS:
                 info = await self.api.async_get_info()
                 self._last_info = now
+
+            providers = self._cached.providers
+            if self._is_v1 and "provider_status" not in info.get("capabilities", []):
+                providers = {}
+            elif not self._last_providers or now - self._last_providers >= PROVIDER_UPDATE_INTERVAL_SECONDS:
+                self._last_providers = now
+                try:
+                    providers = await self.api.async_get_provider_status()
+                except MuPiBoxApiError:
+                    providers = {}
+                    _LOGGER.debug("Could not refresh optional provider status")
 
             sleep_timer: dict[str, Any] = {}
             if self._is_v1 and "sleep_timer" in info.get("capabilities", []):
@@ -173,6 +184,42 @@ class MuPiBoxCoordinator(DataUpdateCoordinator[MuPiBoxData]):
                     sleep_timer = await self.api.async_get_sleep_timer()
                 except MuPiBoxApiError as err:
                     _LOGGER.warning("Could not read power-off timer: %s", err)
+
+            parental_app_time: dict[str, Any] = {}
+            if self._is_v1 and "parental_app_time" in info.get("capabilities", []):
+                try:
+                    parental_app_time = await self.api.async_get_parental_app_time()
+                except MuPiBoxApiError:
+                    _LOGGER.debug("Could not read parental app time")
+
+            app_time_settings: dict[str, int] = {}
+            user_profiles: dict[str, Any] = {}
+            active_profile_id = None
+            capabilities = info.get("capabilities", [])
+            if self._is_v1 and "parental_app_time_settings" in capabilities:
+                try:
+                    app_time_settings = await self.api.async_get_app_time_settings()
+                except MuPiBoxApiError:
+                    _LOGGER.debug("Could not read app time settings")
+            if self._is_v1 and "users" in capabilities:
+                user_profiles = self._cached.user_profiles
+                try:
+                    if not user_profiles or now - self._last_profiles >= 30:
+                        user_profiles = await self.api.async_get_user_profiles()
+                        self._last_profiles = now
+                    active_profile_id = await self.api.async_get_active_profile(user_profiles)
+                except MuPiBoxApiError:
+                    user_profiles = {}
+                    _LOGGER.debug("Could not read user profiles")
+
+            maintenance = {}
+            diagnostics = {}
+            if self._is_v1 and "system_diagnostics" in capabilities:
+                diagnostics = normalize_diagnostics(metrics)
+                try:
+                    maintenance = await self.api.async_get_maintenance()
+                except MuPiBoxApiError:
+                    _LOGGER.debug("Could not read maintenance state")
 
             auth = self._cached.auth
             if not auth or now - self._last_auth >= AUTH_UPDATE_INTERVAL_SECONDS:
@@ -212,10 +259,20 @@ class MuPiBoxCoordinator(DataUpdateCoordinator[MuPiBoxData]):
             library=library,
             update=update,
             sleep_timer=sleep_timer,
+            parental_app_time=parental_app_time,
+            app_time_settings=app_time_settings,
+            user_profiles=user_profiles,
+            active_profile_id=active_profile_id,
+            maintenance=maintenance,
+            diagnostics=diagnostics,
         )
         return self._cached
 
     async def async_refresh_library(self) -> None:
         """Force the library to be fetched on the next update."""
         self._last_library = 0.0
+        await self.async_request_refresh()
+
+    async def async_refresh_profiles(self) -> None:
+        self._last_profiles = 0.0
         await self.async_request_refresh()

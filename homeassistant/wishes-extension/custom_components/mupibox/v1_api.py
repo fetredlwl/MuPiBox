@@ -20,6 +20,8 @@ from .api import (
 
 
 from .favorites_contract import normalize_favorites, validate_favorite_id
+from .maintenance_contract import ACTIONS, normalize_maintenance
+from .media_contract import normalize_media_page, normalize_provider_status, validate_media_id, validate_offset
 
 
 class MuPiBoxV1Client(MuPiBoxApiClient):
@@ -70,19 +72,22 @@ class MuPiBoxV1Client(MuPiBoxApiClient):
         return self._ssl_context
 
     async def _v1(
-        self, method: str, path: str, data: dict[str, Any] | None = None
+        self, method: str, path: str, data: dict[str, Any] | None = None, *, timeout: float = 12
     ) -> dict[str, Any]:
         url = f"{self.base_url}/api/ha/v1/{path.lstrip('/')}"
         headers = {"Authorization": f"Bearer {self._token}"}
         try:
-            async with asyncio.timeout(12):
+            async with asyncio.timeout(timeout):
                 async with self._session.request(
                     method,
                     url,
                     ssl=await self._context(),
                     json=data,
                     headers=headers,
+                    allow_redirects=False,
                 ) as response:
+                    if 300 <= response.status < 400:
+                        raise MuPiBoxApiError("Unexpected v1 redirect", status=response.status)
                     if response.content_type != "application/json":
                         raise MuPiBoxApiError("Invalid v1 response format")
                     payload = await response.json()
@@ -114,6 +119,7 @@ class MuPiBoxV1Client(MuPiBoxApiClient):
             "version": raw.get("software_version"),
             "generation": raw.get("generation"),
             "capabilities": raw.get("capabilities", []),
+            "provider_status_providers": raw.get("provider_status_providers", []),
             "name": raw.get("name"),
             "web_url": raw.get("web_url"),
         }
@@ -216,7 +222,29 @@ class MuPiBoxV1Client(MuPiBoxApiClient):
         }
 
     async def async_get_provider_status(self) -> dict[str, Any]:
-        return {}
+        try:
+            return normalize_provider_status(await self._v1("GET", "providers/status"))
+        except ValueError as error:
+            raise MuPiBoxApiError("Invalid provider status") from error
+
+    async def async_browse_media_page(self, parent: str = "root", offset: int = 0) -> dict[str, Any]:
+        validate_media_id(parent, root=True)
+        validate_offset(offset)
+        try:
+            return normalize_media_page(await self._v1("GET", f"media/browse?parent={parent}&offset={offset}"), offset)
+        except ValueError as error:
+            raise MuPiBoxApiError("Invalid media page") from error
+
+    async def async_play_library_media(self, parent: str, media_id: str) -> None:
+        validate_media_id(parent, root=True)
+        validate_media_id(media_id)
+        try:
+            response = await self._v1("POST", "media/play", {"id": media_id, "parent": parent}, timeout=70)
+            if response.get("success") is not True:
+                raise MuPiBoxApiError("Media playback not confirmed")
+        finally:
+            async with self._state_lock:
+                self._state_cache = None
 
     async def async_get_output_targets(self) -> dict[str, Any]:
         return await self._v1("GET", "outputs")
@@ -240,6 +268,7 @@ class MuPiBoxV1Client(MuPiBoxApiClient):
                     f"{self.base_url}/api/ha/v1/screenshot",
                     ssl=await self._context(),
                     headers={"Authorization": f"Bearer {self._token}"},
+                    allow_redirects=False,
                 ) as response:
                     if response.status != 200 or response.content_type != "image/png":
                         raise MuPiBoxApiError("Screenshot unavailable", status=response.status)
@@ -250,6 +279,20 @@ class MuPiBoxV1Client(MuPiBoxApiClient):
         except (TimeoutError, ClientError, OSError) as error:
             raise MuPiBoxCannotConnect(f"Screenshot failed: {error}") from error
 
+    async def async_get_maintenance(self) -> dict[str, Any]:
+        return normalize_maintenance((await self._state()).get("maintenance"))
+
+    async def async_maintenance(self, action: str) -> None:
+        if action not in ACTIONS:
+            raise ValueError("Invalid maintenance action")
+        try:
+            response = await self._v1("POST", "maintenance", {"action": action})
+            if response.get("success") is not True or response.get("accepted") is not True:
+                raise MuPiBoxApiError("Maintenance not accepted")
+        finally:
+            async with self._state_lock:
+                self._state_cache = None
+
     async def async_get_system_metrics(self) -> dict[str, Any]:
         raw = await self._state()
         metrics = raw.get("metrics", {})
@@ -257,6 +300,73 @@ class MuPiBoxV1Client(MuPiBoxApiClient):
 
     async def async_get_update(self) -> dict[str, Any]:
         return await self._v1("GET", "update")
+
+    async def async_get_user_profiles(self) -> dict[str, Any]:
+        from .user_profiles_contract import normalize_profiles
+
+        try:
+            return normalize_profiles(await self._v1("GET", "users"))
+        except ValueError as error:
+            raise MuPiBoxApiError("Invalid user profiles") from error
+
+    async def async_get_active_profile(self, profiles: dict[str, Any]) -> str | None:
+        from .user_profiles_contract import active_profile
+
+        try:
+            return active_profile(profiles, (await self._state()).get("user"))
+        except ValueError as error:
+            raise MuPiBoxApiError("Invalid active profile") from error
+
+    async def async_select_user_profile(self, user_id: str) -> None:
+        from .user_profiles_contract import validate_user_id
+
+        validate_user_id(user_id)
+        try:
+            response = await self._v1("POST", "users/select", {"user_id": user_id}, timeout=70)
+            if response.get("success") is not True:
+                raise MuPiBoxApiError("User profile switch not confirmed")
+        finally:
+            async with self._state_lock:
+                self._state_cache = None
+
+    async def async_get_app_time_settings(self) -> dict[str, int]:
+        from .app_time_contract import normalize_app_time_settings
+
+        try:
+            return normalize_app_time_settings((await self._state()).get("parental_app_time_settings"))
+        except ValueError as error:
+            raise MuPiBoxApiError("Invalid app time settings") from error
+
+    async def async_set_app_time_limit(self, weekday: str, minutes: int) -> None:
+        from .app_time_contract import validate_weekday_limit
+
+        validate_weekday_limit(weekday, minutes)
+        try:
+            response = await self._v1("POST", "parental/app-time/settings", {"weekday": weekday, "minutes": minutes})
+            if response.get("success") is not True:
+                raise MuPiBoxApiError("App time setting not confirmed")
+        finally:
+            async with self._state_lock:
+                self._state_cache = None
+
+    async def async_get_parental_app_time(self) -> dict[str, Any]:
+        from .app_time_contract import normalize_app_time
+
+        raw = await self._state()
+        try:
+            return normalize_app_time(raw.get("parental_app_time"))
+        except ValueError as error:
+            raise MuPiBoxApiError("Invalid parental app time state") from error
+
+    async def async_parental_app_time_action(self, action: str, minutes: int = 0) -> None:
+        from .app_time_contract import validate_action
+
+        validate_action(action, minutes)
+        try:
+            await self._v1("POST", "parental/app-time/action", {"action": action, "minutes": minutes})
+        finally:
+            async with self._state_lock:
+                self._state_cache = None
 
     async def async_get_search_events(self, after: int) -> dict[str, Any]:
         """What the child did with the search pool after the given id (fork "wishes")."""

@@ -15,6 +15,9 @@ die Box ein Backup an.
 
 **Basis jetzt splitti/MuPiBox 5.0.18** (NAS: `.wma` spielt wieder; Neuinstallation mit DietPi ab 10.8).
 
+**Home Assistant: Wünsche-Erweiterung passt jetzt zu Version 0.5.8 der Integration** (vorher 0.5.4). Nach dem HACS-Update
+auf 0.5.8 die drei Dateien aus `homeassistant/wishes-extension/` neu einspielen; die alten Dateien passen nicht zu 0.5.8.
+
 **Neu: Playlists und einzelne Songs in der Suche** (alles hinter drei neuen Schaltern unter *Einstellungen › Display &
 Bedienung › Suche am Display*; aus = wie bisher)
 - **Playlists in der Suche:** Kachel „Playlists“ mit den Playlists, die die Eltern in „Meine Playlists“ für die Suche
