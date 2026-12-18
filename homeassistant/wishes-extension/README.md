@@ -1,7 +1,7 @@
 # Erweiterung „Wünsche“ für die MuPiBox-Integration in Home Assistant
 
 Drei Dateien, die die offizielle Integration [splitti/MuPiBox-homeassistant](https://github.com/splitti/MuPiBox-homeassistant)
-(Version **0.5.8**) um eine Sache erweitern: Home Assistant bekommt ein Ereignis `mupibox_search_event`, wenn das Kind sich in
+(Version **0.5.9**, passt auch zu 0.5.8) um eine Sache erweitern: Home Assistant bekommt ein Ereignis `mupibox_search_event`, wenn das Kind sich in
 der Suche am Display etwas wünscht, etwas auf die Startseite holt oder wieder entfernt.
 
 **Die ganze Anleitung steht in [docs/HOME_ASSISTANT.md](../../docs/HOME_ASSISTANT.md)** – mit Installation, Helfern,
@@ -10,8 +10,8 @@ Automationen und Dashboard.
 | Datei | Was damit zu tun ist |
 |---|---|
 | `custom_components/mupibox/search_events.py` | **neu**: nach `/config/custom_components/mupibox/` legen |
-| `custom_components/mupibox/coordinator.py` | ersetzt die Datei gleichen Namens der Integration (Original 0.5.8 plus rund 60 Zeilen) |
-| `custom_components/mupibox/v1_api.py` | ersetzt die Datei gleichen Namens der Integration (Original 0.5.8 + 4 Zeilen) |
+| `custom_components/mupibox/coordinator.py` | ersetzt die Datei gleichen Namens der Integration (Original 0.5.9 plus rund 60 Zeilen; in 0.5.9 unverändert gegenüber 0.5.8) |
+| `custom_components/mupibox/v1_api.py` | ersetzt die Datei gleichen Namens der Integration (Original 0.5.9 + 4 Zeilen; in 0.5.9 unverändert gegenüber 0.5.8) |
 | `examples/mupibox_wuensche_package.yaml` | Helfer und Automationen zum Kopieren |
 | `examples/dashboard_wuensche.yaml` | Dashboard-Karten zum Kopieren |
 
