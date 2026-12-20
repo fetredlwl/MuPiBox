@@ -165,5 +165,9 @@
  "Kind darf die Startseite sortieren": "Barnet må sortere startsiden",
  "Lange auf ein Cover drücken, dann die Cover an ihren Platz ziehen – in der Bühnen-Ansicht mit Pfeilen. „A–Z“ sortiert wieder alphabetisch. Neues kommt nach vorne. Im Theme „Cover Flow“ nicht verfügbar.": "Hold et cover nede, og træk så coverne på plads – i scenevisningen med pile. “A–Å” sorterer alfabetisk igen. Nyt kommer forrest. Ikke tilgængeligt i temaet “Cover Flow”.",
  "Das Kind kann die Startseite sortieren": "Barnet kan sortere startsiden",
- "Startseite wieder von A bis Z": "Startsiden fra A til Å igen"
+ "Startseite wieder von A bis Z": "Startsiden fra A til Å igen",
+ "Hängenden Titel neu laden": "Genindlæs et nummer, der hænger",
+ "Bleibt ein Spotify-Titel auf dem Display bei 0:00 stehen, obwohl er spielen sollte, lädt die Box ihn nach 8 Sekunden selbst noch einmal – höchstens dreimal. Dabei ist kurz nichts zu hören. Aus: Der Titel bleibt stehen, bis jemand einen anderen wählt.": "Hvis et Spotify-nummer på skærmen bliver stående på 0:00, selv om det burde spille, indlæser boksen det selv igen efter 8 sekunder – højst tre gange. Imens høres der et øjeblik ingenting. Fra: Nummeret bliver stående, indtil nogen vælger et andet.",
+ "Hängende Titel lädt die Box selbst neu": "Boksen genindlæser selv numre, der hænger",
+ "Hängende Titel lädt die Box nicht mehr neu": "Boksen genindlæser ikke længere numre, der hænger"
 }

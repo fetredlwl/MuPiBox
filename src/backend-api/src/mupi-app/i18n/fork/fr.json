@@ -165,5 +165,9 @@
  "Kind darf die Startseite sortieren": "L’enfant peut trier la page d’accueil",
  "Lange auf ein Cover drücken, dann die Cover an ihren Platz ziehen – in der Bühnen-Ansicht mit Pfeilen. „A–Z“ sortiert wieder alphabetisch. Neues kommt nach vorne. Im Theme „Cover Flow“ nicht verfügbar.": "Appuyer longuement sur une pochette, puis faire glisser les pochettes à leur place – avec des flèches dans la vue scène. « A–Z » trie à nouveau par ordre alphabétique. Les nouveautés arrivent devant. Indisponible avec le thème « Cover Flow ».",
  "Das Kind kann die Startseite sortieren": "L’enfant peut trier la page d’accueil",
- "Startseite wieder von A bis Z": "Page d’accueil à nouveau de A à Z"
+ "Startseite wieder von A bis Z": "Page d’accueil à nouveau de A à Z",
+ "Hängenden Titel neu laden": "Relancer un titre bloqué",
+ "Bleibt ein Spotify-Titel auf dem Display bei 0:00 stehen, obwohl er spielen sollte, lädt die Box ihn nach 8 Sekunden selbst noch einmal – höchstens dreimal. Dabei ist kurz nichts zu hören. Aus: Der Titel bleibt stehen, bis jemand einen anderen wählt.": "Si un titre Spotify reste à 0:00 sur l’écran alors qu’il devrait jouer, la box le recharge d’elle-même après 8 secondes – trois fois au maximum. On n’entend rien pendant un court instant. Désactivé : le titre reste bloqué jusqu’à ce que quelqu’un en choisisse un autre.",
+ "Hängende Titel lädt die Box selbst neu": "La box relance d’elle-même les titres bloqués",
+ "Hängende Titel lädt die Box nicht mehr neu": "La box ne relance plus les titres bloqués"
 }

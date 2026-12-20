@@ -165,5 +165,9 @@
  "Kind darf die Startseite sortieren": "Το παιδί μπορεί να ταξινομεί την αρχική σελίδα",
  "Lange auf ein Cover drücken, dann die Cover an ihren Platz ziehen – in der Bühnen-Ansicht mit Pfeilen. „A–Z“ sortiert wieder alphabetisch. Neues kommt nach vorne. Im Theme „Cover Flow“ nicht verfügbar.": "Πατήστε παρατεταμένα ένα εξώφυλλο και σύρετε τα εξώφυλλα στη θέση τους – στην προβολή σκηνής με βέλη. Το «Α–Ω» ταξινομεί ξανά αλφαβητικά. Τα νέα μπαίνουν μπροστά. Δεν είναι διαθέσιμο στο θέμα «Cover Flow».",
  "Das Kind kann die Startseite sortieren": "Το παιδί μπορεί να ταξινομεί την αρχική σελίδα",
- "Startseite wieder von A bis Z": "Αρχική σελίδα ξανά από το Α ως το Ω"
+ "Startseite wieder von A bis Z": "Αρχική σελίδα ξανά από το Α ως το Ω",
+ "Hängenden Titel neu laden": "Επαναφόρτωση κολλημένου κομματιού",
+ "Bleibt ein Spotify-Titel auf dem Display bei 0:00 stehen, obwohl er spielen sollte, lädt die Box ihn nach 8 Sekunden selbst noch einmal – höchstens dreimal. Dabei ist kurz nichts zu hören. Aus: Der Titel bleibt stehen, bis jemand einen anderen wählt.": "Αν ένα κομμάτι του Spotify μένει στην οθόνη στο 0:00, ενώ θα έπρεπε να παίζει, το κουτί το φορτώνει ξανά μόνο του μετά από 8 δευτερόλεπτα – το πολύ τρεις φορές. Για λίγο δεν ακούγεται τίποτα. Απενεργοποιημένο: το κομμάτι μένει κολλημένο, μέχρι κάποιος να διαλέξει άλλο.",
+ "Hängende Titel lädt die Box selbst neu": "Το κουτί φορτώνει ξανά μόνο του τα κολλημένα κομμάτια",
+ "Hängende Titel lädt die Box nicht mehr neu": "Το κουτί δεν φορτώνει πια ξανά τα κολλημένα κομμάτια"
 }

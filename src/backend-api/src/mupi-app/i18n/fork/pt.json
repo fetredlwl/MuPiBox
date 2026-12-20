@@ -165,5 +165,9 @@
  "Kind darf die Startseite sortieren": "A criança pode ordenar a página inicial",
  "Lange auf ein Cover drücken, dann die Cover an ihren Platz ziehen – in der Bühnen-Ansicht mit Pfeilen. „A–Z“ sortiert wieder alphabetisch. Neues kommt nach vorne. Im Theme „Cover Flow“ nicht verfügbar.": "Manter premida uma capa e depois arrastar as capas para o lugar – na vista de palco com setas. «A–Z» volta a ordenar alfabeticamente. O que é novo vai para a frente. Não disponível no tema «Cover Flow».",
  "Das Kind kann die Startseite sortieren": "A criança pode ordenar a página inicial",
- "Startseite wieder von A bis Z": "Página inicial de novo de A a Z"
+ "Startseite wieder von A bis Z": "Página inicial de novo de A a Z",
+ "Hängenden Titel neu laden": "Recarregar uma faixa parada",
+ "Bleibt ein Spotify-Titel auf dem Display bei 0:00 stehen, obwohl er spielen sollte, lädt die Box ihn nach 8 Sekunden selbst noch einmal – höchstens dreimal. Dabei ist kurz nichts zu hören. Aus: Der Titel bleibt stehen, bis jemand einen anderen wählt.": "Se uma faixa do Spotify ficar parada em 0:00 no ecrã quando devia estar a tocar, a caixa volta a carregá-la sozinha após 8 segundos – no máximo três vezes. Durante um momento não se ouve nada. Desligado: a faixa fica parada até alguém escolher outra.",
+ "Hängende Titel lädt die Box selbst neu": "A caixa recarrega sozinha as faixas paradas",
+ "Hängende Titel lädt die Box nicht mehr neu": "A caixa já não recarrega as faixas paradas"
 }

@@ -83,6 +83,7 @@ function wrapBedienung(c) {
     const secs = sections.call(this, page)
     const at = secs.findIndex((s) => s.title === 'Haltezeiten')
     secs.splice(at >= 0 ? at : Math.min(1, secs.length), 0, ...bedienungSections())
+    secs.push(...playbackSections())
     return secs
   }
   c.change = async function (key, v, page) {
@@ -888,6 +889,8 @@ function setControlValues() {
   // (fork "wishes": the child sorts the start page itself - start-order.ts)
   state.values.set('startSort', o.displayStartSort === true)
   state.values.set('plScope', o.playlistScope === true)
+  // (fork "wishes": a Spotify track standing at 0:00 loaded again by the display - on unless switched off)
+  state.values.set('stallRetry', o.spotifyStallRetry !== false)
 }
 
 // "Bedienung am Display": the sections "Startseite" and "Suche" before "Haltezeiten"
@@ -916,6 +919,22 @@ const bedienungSections = () => [
   },
 ]
 
+// "Bedienung am Display", at the end: the display's Spotify player helps itself when a track does not start
+// (spotify-stall-guard.service.ts of the display)
+const playbackSections = () => [
+  {
+    title: 'Spotify',
+    items: [
+      {
+        type: 'toggle',
+        key: 'stallRetry',
+        label: 'Hängenden Titel neu laden',
+        help: 'Bleibt ein Spotify-Titel auf dem Display bei 0:00 stehen, obwohl er spielen sollte, lädt die Box ihn nach 8 Sekunden selbst noch einmal – höchstens dreimal. Dabei ist kurz nichts zu hören. Aus: Der Titel bleibt stehen, bis jemand einen anderen wählt.',
+      },
+    ],
+  },
+]
+
 // the fork's switches of "Bedienung am Display" and "Suche am Display" (NOT_MINE: one of splitti's, his change saves it)
 const NOT_MINE = Symbol('not mine')
 async function changeControl(key, v, page) {
@@ -923,6 +942,11 @@ async function changeControl(key, v, page) {
     return saveDisplayOptions(
       { displayStartSort: !!v },
       v ? 'Das Kind kann die Startseite sortieren' : 'Startseite wieder von A bis Z',
+    )
+  if (key === 'stallRetry')
+    return saveDisplayOptions(
+      { spotifyStallRetry: !!v },
+      v ? 'Hängende Titel lädt die Box selbst neu' : 'Hängende Titel lädt die Box nicht mehr neu',
     )
   if (key === 'dispSearch') {
     const r = await saveDisplayOptions(
@@ -1142,6 +1166,7 @@ const FORK_SEARCH = [
     'Hörstand auf dem Display zeigen',
     { l: 'Kind darf die Startseite sortieren', where: 'Display & Bedienung › Bedienung am Display', id: 'bedienung' },
   ],
+  [null, { l: 'Hängenden Titel neu laden', where: 'Display & Bedienung › Bedienung am Display', id: 'bedienung' }],
   [null, { l: 'Suche am Display', where: 'Display & Bedienung › Suche am Display', id: 'suchedisplay' }],
   [null, { l: 'Suche auf dem Display', where: 'Display & Bedienung › Suche am Display', id: 'suchedisplay' }],
   [null, { l: 'Wünsche aus Spotify', where: 'Display & Bedienung › Suche am Display', id: 'suchedisplay' }],

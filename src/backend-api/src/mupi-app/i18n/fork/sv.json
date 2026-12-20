@@ -165,5 +165,9 @@
  "Kind darf die Startseite sortieren": "Barnet får sortera startsidan",
  "Lange auf ein Cover drücken, dann die Cover an ihren Platz ziehen – in der Bühnen-Ansicht mit Pfeilen. „A–Z“ sortiert wieder alphabetisch. Neues kommt nach vorne. Im Theme „Cover Flow“ nicht verfügbar.": "Håll in ett omslag och dra sedan omslagen till sin plats – i scenvyn med pilar. ”A–Ö” sorterar alfabetiskt igen. Nytt hamnar först. Inte tillgängligt i temat ”Cover Flow”.",
  "Das Kind kann die Startseite sortieren": "Barnet kan sortera startsidan",
- "Startseite wieder von A bis Z": "Startsidan från A till Ö igen"
+ "Startseite wieder von A bis Z": "Startsidan från A till Ö igen",
+ "Hängenden Titel neu laden": "Ladda om ett spår som hänger sig",
+ "Bleibt ein Spotify-Titel auf dem Display bei 0:00 stehen, obwohl er spielen sollte, lädt die Box ihn nach 8 Sekunden selbst noch einmal – höchstens dreimal. Dabei ist kurz nichts zu hören. Aus: Der Titel bleibt stehen, bis jemand einen anderen wählt.": "Om ett Spotify-spår står kvar på 0:00 på skärmen fast det borde spela laddar boxen själv om det efter 8 sekunder – högst tre gånger. Under en stund hörs ingenting. Av: Spåret står kvar tills någon väljer ett annat.",
+ "Hängende Titel lädt die Box selbst neu": "Boxen laddar själv om spår som hänger sig",
+ "Hängende Titel lädt die Box nicht mehr neu": "Boxen laddar inte längre om spår som hänger sig"
 }

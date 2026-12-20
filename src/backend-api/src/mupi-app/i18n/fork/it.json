@@ -165,5 +165,9 @@
  "Kind darf die Startseite sortieren": "Il bambino può ordinare la pagina iniziale",
  "Lange auf ein Cover drücken, dann die Cover an ihren Platz ziehen – in der Bühnen-Ansicht mit Pfeilen. „A–Z“ sortiert wieder alphabetisch. Neues kommt nach vorne. Im Theme „Cover Flow“ nicht verfügbar.": "Tenere premuta una copertina, poi trascinare le copertine al loro posto – nella vista palco con le frecce. «A–Z» riordina alfabeticamente. Le novità vanno davanti. Non disponibile nel tema «Cover Flow».",
  "Das Kind kann die Startseite sortieren": "Il bambino può ordinare la pagina iniziale",
- "Startseite wieder von A bis Z": "Pagina iniziale di nuovo dalla A alla Z"
+ "Startseite wieder von A bis Z": "Pagina iniziale di nuovo dalla A alla Z",
+ "Hängenden Titel neu laden": "Ricarica un brano bloccato",
+ "Bleibt ein Spotify-Titel auf dem Display bei 0:00 stehen, obwohl er spielen sollte, lädt die Box ihn nach 8 Sekunden selbst noch einmal – höchstens dreimal. Dabei ist kurz nichts zu hören. Aus: Der Titel bleibt stehen, bis jemand einen anderen wählt.": "Se un brano di Spotify resta fermo a 0:00 sul display anche se dovrebbe suonare, il box lo ricarica da solo dopo 8 secondi – al massimo tre volte. Per un attimo non si sente nulla. Disattivato: il brano resta fermo finché qualcuno non ne sceglie un altro.",
+ "Hängende Titel lädt die Box selbst neu": "Il box ricarica da solo i brani bloccati",
+ "Hängende Titel lädt die Box nicht mehr neu": "Il box non ricarica più i brani bloccati"
 }

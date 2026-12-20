@@ -165,5 +165,9 @@
  "Kind darf die Startseite sortieren": "Child may sort the start page",
  "Lange auf ein Cover drücken, dann die Cover an ihren Platz ziehen – in der Bühnen-Ansicht mit Pfeilen. „A–Z“ sortiert wieder alphabetisch. Neues kommt nach vorne. Im Theme „Cover Flow“ nicht verfügbar.": "Press and hold a cover, then drag the covers to their place – in the stage view with arrows. “A–Z” sorts alphabetically again. New items go to the front. Not available in the “Cover Flow” theme.",
  "Das Kind kann die Startseite sortieren": "The child can sort the start page",
- "Startseite wieder von A bis Z": "Start page from A to Z again"
+ "Startseite wieder von A bis Z": "Start page from A to Z again",
+ "Hängenden Titel neu laden": "Reload a stuck track",
+ "Bleibt ein Spotify-Titel auf dem Display bei 0:00 stehen, obwohl er spielen sollte, lädt die Box ihn nach 8 Sekunden selbst noch einmal – höchstens dreimal. Dabei ist kurz nichts zu hören. Aus: Der Titel bleibt stehen, bis jemand einen anderen wählt.": "If a Spotify track on the display stays at 0:00 although it should be playing, the box loads it again by itself after 8 seconds – three times at most. You hear nothing for a moment while it does. Off: the track stays stuck until someone picks another one.",
+ "Hängende Titel lädt die Box selbst neu": "The box reloads stuck tracks by itself",
+ "Hängende Titel lädt die Box nicht mehr neu": "The box no longer reloads stuck tracks"
 }

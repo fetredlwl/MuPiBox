@@ -165,5 +165,9 @@
  "Kind darf die Startseite sortieren": "Dítě smí řadit úvodní stránku",
  "Lange auf ein Cover drücken, dann die Cover an ihren Platz ziehen – in der Bühnen-Ansicht mit Pfeilen. „A–Z“ sortiert wieder alphabetisch. Neues kommt nach vorne. Im Theme „Cover Flow“ nicht verfügbar.": "Podrž obal a pak přetáhni obaly na jejich místo – v zobrazení jeviště šipkami. „A–Z“ znovu řadí abecedně. Nové jde dopředu. V motivu „Cover Flow“ není k dispozici.",
  "Das Kind kann die Startseite sortieren": "Dítě může řadit úvodní stránku",
- "Startseite wieder von A bis Z": "Úvodní stránka znovu od A do Z"
+ "Startseite wieder von A bis Z": "Úvodní stránka znovu od A do Z",
+ "Hängenden Titel neu laden": "Znovu načíst zaseknutou skladbu",
+ "Bleibt ein Spotify-Titel auf dem Display bei 0:00 stehen, obwohl er spielen sollte, lädt die Box ihn nach 8 Sekunden selbst noch einmal – höchstens dreimal. Dabei ist kurz nichts zu hören. Aus: Der Titel bleibt stehen, bis jemand einen anderen wählt.": "Když skladba ze Spotify zůstane na displeji stát na 0:00, i když by měla hrát, box ji po 8 sekundách sám načte znovu – nejvýše třikrát. Chvíli přitom není nic slyšet. Vypnuto: skladba zůstane stát, dokud někdo nevybere jinou.",
+ "Hängende Titel lädt die Box selbst neu": "Box zaseknuté skladby načte znovu sám",
+ "Hängende Titel lädt die Box nicht mehr neu": "Box už zaseknuté skladby znovu nenačítá"
 }

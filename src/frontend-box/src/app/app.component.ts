@@ -22,6 +22,7 @@ import { PlaytimeBlockedOverlayComponent } from './playtime-blocked-overlay/play
 import { PlaytimeChipComponent } from './playtime-chip/playtime-chip.component'
 import { buildResumeMedia } from './resume-builder'
 import { SpotifyPauseComponent } from './spotify-pause/spotify-pause.component'
+import { SpotifyStallGuardService } from './spotify-stall-guard.service'
 import { StalePageReloadService } from './stale-page-reload.service'
 import { KmThemeService } from './theme/km-theme.service'
 
@@ -64,6 +65,8 @@ export class AppComponent {
     _stalePageReload: StalePageReloadService,
     _kmTheme: KmThemeService,
     _headerVisibility: HeaderVisibilityService,
+    // ((fork "wishes") a Spotify track standing at 0:00 is started again - see spotify-stall-guard.service.ts)
+    _spotifyStallGuard: SpotifyStallGuardService,
     playtimeService: PlaytimeService,
     private mediaService: MediaService,
     private currentMediaService: CurrentMediaService,

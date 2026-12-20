@@ -165,5 +165,9 @@
  "Kind darf die Startseite sortieren": "Dziecko może układać stronę startową",
  "Lange auf ein Cover drücken, dann die Cover an ihren Platz ziehen – in der Bühnen-Ansicht mit Pfeilen. „A–Z“ sortiert wieder alphabetisch. Neues kommt nach vorne. Im Theme „Cover Flow“ nicht verfügbar.": "Przytrzymaj okładkę, a potem przeciągnij okładki na ich miejsce – w widoku sceny strzałkami. „A–Z” znów sortuje alfabetycznie. Nowe trafiają na początek. Niedostępne w motywie „Cover Flow”.",
  "Das Kind kann die Startseite sortieren": "Dziecko może układać stronę startową",
- "Startseite wieder von A bis Z": "Strona startowa znów od A do Z"
+ "Startseite wieder von A bis Z": "Strona startowa znów od A do Z",
+ "Hängenden Titel neu laden": "Ponownie wczytaj zawieszony utwór",
+ "Bleibt ein Spotify-Titel auf dem Display bei 0:00 stehen, obwohl er spielen sollte, lädt die Box ihn nach 8 Sekunden selbst noch einmal – höchstens dreimal. Dabei ist kurz nichts zu hören. Aus: Der Titel bleibt stehen, bis jemand einen anderen wählt.": "Jeśli utwór ze Spotify stoi na wyświetlaczu na 0:00, choć powinien grać, box po 8 sekundach sam wczytuje go ponownie – najwyżej trzy razy. Przez chwilę nic nie słychać. Wyłączone: utwór stoi, dopóki ktoś nie wybierze innego.",
+ "Hängende Titel lädt die Box selbst neu": "Box sam ponownie wczytuje zawieszone utwory",
+ "Hängende Titel lädt die Box nicht mehr neu": "Box nie wczytuje już ponownie zawieszonych utworów"
 }

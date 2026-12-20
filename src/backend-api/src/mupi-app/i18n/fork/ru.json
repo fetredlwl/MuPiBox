@@ -165,5 +165,9 @@
  "Kind darf die Startseite sortieren": "Ребёнок может упорядочивать стартовую страницу",
  "Lange auf ein Cover drücken, dann die Cover an ihren Platz ziehen – in der Bühnen-Ansicht mit Pfeilen. „A–Z“ sortiert wieder alphabetisch. Neues kommt nach vorne. Im Theme „Cover Flow“ nicht verfügbar.": "Долго нажми на обложку, затем перетащи обложки на их место – в виде «Сцена» стрелками. «А–Я» снова сортирует по алфавиту. Новое встаёт в начало. Недоступно в теме «Cover Flow».",
  "Das Kind kann die Startseite sortieren": "Ребёнок может упорядочивать стартовую страницу",
- "Startseite wieder von A bis Z": "Стартовая страница снова от А до Я"
+ "Startseite wieder von A bis Z": "Стартовая страница снова от А до Я",
+ "Hängenden Titel neu laden": "Перезагружать зависший трек",
+ "Bleibt ein Spotify-Titel auf dem Display bei 0:00 stehen, obwohl er spielen sollte, lädt die Box ihn nach 8 Sekunden selbst noch einmal – höchstens dreimal. Dabei ist kurz nichts zu hören. Aus: Der Titel bleibt stehen, bis jemand einen anderen wählt.": "Если трек из Spotify на дисплее стоит на 0:00, хотя должен играть, бокс через 8 секунд сам загружает его заново – не больше трёх раз. На мгновение ничего не слышно. Выкл.: трек стоит, пока кто-нибудь не выберет другой.",
+ "Hängende Titel lädt die Box selbst neu": "Бокс сам перезагружает зависшие треки",
+ "Hängende Titel lädt die Box nicht mehr neu": "Бокс больше не перезагружает зависшие треки"
 }

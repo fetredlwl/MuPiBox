@@ -165,5 +165,9 @@
  "Kind darf die Startseite sortieren": "Дитина може впорядковувати стартову сторінку",
  "Lange auf ein Cover drücken, dann die Cover an ihren Platz ziehen – in der Bühnen-Ansicht mit Pfeilen. „A–Z“ sortiert wieder alphabetisch. Neues kommt nach vorne. Im Theme „Cover Flow“ nicht verfügbar.": "Довго натисни на обкладинку, потім перетягни обкладинки на їхнє місце – у вигляді «Сцена» стрілками. «А–Я» знову сортує за абеткою. Нове стає на початок. Недоступно в темі «Cover Flow».",
  "Das Kind kann die Startseite sortieren": "Дитина може впорядковувати стартову сторінку",
- "Startseite wieder von A bis Z": "Стартова сторінка знову від А до Я"
+ "Startseite wieder von A bis Z": "Стартова сторінка знову від А до Я",
+ "Hängenden Titel neu laden": "Перезавантажувати трек, що завис",
+ "Bleibt ein Spotify-Titel auf dem Display bei 0:00 stehen, obwohl er spielen sollte, lädt die Box ihn nach 8 Sekunden selbst noch einmal – höchstens dreimal. Dabei ist kurz nichts zu hören. Aus: Der Titel bleibt stehen, bis jemand einen anderen wählt.": "Якщо трек зі Spotify на дисплеї стоїть на 0:00, хоча мав би грати, бокс через 8 секунд сам завантажує його знову – не більше трьох разів. На мить нічого не чути. Вимк.: трек стоїть, доки хтось не вибере інший.",
+ "Hängende Titel lädt die Box selbst neu": "Бокс сам перезавантажує треки, що зависли",
+ "Hängende Titel lädt die Box nicht mehr neu": "Бокс більше не перезавантажує треки, що зависли"
 }

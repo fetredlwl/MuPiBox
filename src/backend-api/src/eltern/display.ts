@@ -121,6 +121,9 @@ export function registerDisplayRoutes(router: Router, deps: DisplayDeps): void {
       displayPlaylistDelete: mb.displayPlaylistDelete === true,
       // (fork "wishes": the child sorts the start page itself - a long press on a cover; start-order.ts)
       displayStartSort: mb.displayStartSort === true,
+      // (fork "wishes": a Spotify track standing at 0:00 on the display is loaded again by the display itself -
+      // spotify-stall-guard.service.ts; on unless the parents switch it off)
+      spotifyStallRetry: mb.spotifyStallRetry !== false,
       // (all the rights the search's switches need, given at the last login - see oauth.ts searchScopes)
       playlistScope: searchScopesGiven(cfg as unknown as MupiboxConfig),
       resume: num(mb.resume, 1, 99) ?? 9,
@@ -155,7 +158,7 @@ export function registerDisplayRoutes(router: Router, deps: DisplayDeps): void {
     const mb: Record<string, unknown> = {}
     const chromium: Record<string, unknown> = {}
     const bad = (what: string) => res.status(400).json({ error: `invalid ${what}` })
-    for (const key of ['coverflowShowNames', 'hideScrollbar', 'episodeResume', 'newEpisodes', 'episodeProgress', 'outputPicker', 'displaySearch', 'appSearchPool', 'displayPodcasts', 'displayRadio', 'displayWishes', 'displayPlaylists', 'displayPlaylistCreate', 'displayTracks', 'displayPlaylistDelete', 'displayStartSort']) {
+    for (const key of ['coverflowShowNames', 'hideScrollbar', 'episodeResume', 'newEpisodes', 'episodeProgress', 'outputPicker', 'displaySearch', 'appSearchPool', 'displayPodcasts', 'displayRadio', 'displayWishes', 'displayPlaylists', 'displayPlaylistCreate', 'displayTracks', 'displayPlaylistDelete', 'displayStartSort', 'spotifyStallRetry']) {
       if (body[key] === undefined) continue
       if (typeof body[key] !== 'boolean') return bad(key)
       mb[key] = body[key]
